@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KYAW KYAW HEIN | Web・業務システムエンジニア ポートフォリオ</title>
+    <meta name="description" content="日本工学院専門学校 ITカレッジ 情報処理科 KYAW KYAW HEIN（チョチョヘイン）の就職活動ポートフォリオサイト。Web・業務システムエンジニア志望。" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="index.css">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                        jp: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152033',
+                            950: '#090E17',
+                        },
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                            900: '#1E3A8A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Name Logo -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-brand-900 text-white flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-brand-600 transition-colors">
+                    KH
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-bold text-sm sm:text-base tracking-tight text-slate-900">KYAW KYAW HEIN</span>
+                    <span class="block text-[10px] text-slate-500 font-medium" data-i18n="nav_sub">チョチョヘイン | IT Portfolio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-brand-700 transition-colors" data-i18n="nav_about">プロフィール</a>
+                <a href="#skills" class="hover:text-brand-700 transition-colors" data-i18n="nav_skills">スキル・資格</a>
+                <a href="#projects" class="hover:text-brand-700 transition-colors" data-i18n="nav_projects">開発実績</a>
+                <a href="#strengths" class="hover:text-brand-700 transition-colors" data-i18n="nav_strengths">3つの強み</a>
+            </nav>
+
+            <!-- Right Controls: Bilingual Toggle & Contact CTA -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- JP / EN Language Switcher -->
+                <button id="langToggle" type="button" onclick="toggleLanguage()" aria-label="Switch Language" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+          <svg class="w-3.5 h-3.5 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+          </svg>
+          <span id="langLabel">English</span>
+        </button>
+
+                <!-- Primary Header CTA -->
+                <a href="#contact" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-900 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                    <span data-i18n="nav_cta">採用担当者様へ</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_about">プロフィール</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_skills">スキル・資格</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_projects">開発実績</a>
+            <a href="#strengths" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_strengths">3つの強み</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="relative bg-white bg-precision-grid border-b border-slate-200 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-white/40 via-white/80 to-white pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                <div class="max-w-3xl">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-900 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                        <span data-i18n="hero_badge">2028年3月卒業予定 / Web・業務システムエンジニア志望</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.25] mb-6" data-i18n="hero_title">
+                        現場の課題を解決し、<br class="hidden sm:inline" />人々の業務を支えるシステムをつくる。
+                    </h1>
+
+                    <!-- Sub-headline -->
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl" data-i18n="hero_sub">
+                        日本工学院専門学校 ITカレッジ 情報処理科の <strong>KYAW KYAW HEIN（チョチョヘイン）</strong> と申します。プログラミング・データベース・ネットワークを体系的に学びながら、お客様の真の課題を汲み取れるエンジニアを目指しています。
+                    </p>
+
+                    <!-- Recruiter Trust Pills -->
+                    <div class="flex flex-wrap gap-2.5 mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-medium text-slate-800">
+              <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span data-i18n="pill_jlpt">JLPT N2 合格 / N1 受験予定</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-medium text-slate-800">
+              <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+              <span data-i18n="pill_fe">基本情報技術者試験 学習中</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-medium text-slate-800">
+              <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+              <span>Python / SQL / Web開発</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-medium text-slate-800">
+              <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+              <span data-i18n="pill_team">日本での2年間のチームワーク経験</span>
+                        </span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3.5">
+                        <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-900 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                            <span data-i18n="hero_btn_projects">開発実績を見る</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base transition-all">
+                            <span data-i18n="hero_btn_contact">採用担当者様・お問い合わせ</span>
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECRUITER SUMMARY & TIMELINE (プロフィール・経歴) -->
+        <section id="about" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-700 mb-2">PROFILE & TIMELINE</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="about_heading">プロフィール・これまでの歩み</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <!-- Left Column: Engineer Profile Card -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center gap-4 pb-6 mb-6 border-b border-slate-100">
+                        <div class="w-14 h-14 rounded-xl bg-brand-900 text-white flex items-center justify-center font-bold text-xl tracking-wider shrink-0">
+                            KH
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900">KYAW KYAW HEIN</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="profile_kana">チョチョヘイン（2003年5月生 / 神奈川県横浜市在住）</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        <p data-i18n="profile_p1">
+                            母国ミャンマーの大学でコンピューターサイエンスを専攻していましたが、現地の情勢により学業の中断を余儀なくされました。「日本でもう一度本格的にIT技術を学び、社会を支えるエンジニアになりたい」という強い決意のもと来日し、日本語学校を経て現在は<strong>日本工学院専門学校 ITカレッジ 情報処理科</strong>に在籍しています。
+                        </p>
+                        <p data-i18n="profile_p2">
+                            学校ではPythonやSQLを用いた開発演習に取り組み、エラーの原因を論理的に分析する力を磨いています。また、約2年間の飲食店アルバイトを通じて培った<strong>「忙しい現場でも周囲と声を掛け合い協力するチームワーク」</strong>を活かし、周囲と連携しながら信頼されるシステム開発に貢献いたします。
+                        </p>
+                    </div>
+
+                    <!-- Key Quick Facts -->
+                    <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div>
+                            <span class="block text-slate-400 font-medium mb-1" data-i18n="fact_role_label">希望職種</span>
+                            <span class="font-semibold text-slate-800" data-i18n="fact_role_val">Web / 業務システムエンジニア</span>
+                        </div>
+                        <div>
+                            <span class="block text-slate-400 font-medium mb-1" data-i18n="fact_grad_label">卒業見込</span>
+                            <span class="font-semibold text-slate-800" data-i18n="fact_grad_val">2028年3月 卒業見込</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Vertical Academic & Milestone Timeline -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span data-i18n="timeline_title">学歴・主なマイルストーン</span>
+                    </h3>
+
+                    <ol class="relative border-l-2 border-slate-200 ml-3 space-y-7">
+                        <!-- Item 1 -->
+                        <li class="ml-6">
+                            <span class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-brand-600 rounded-full ring-4 ring-brand-50"></span>
+                            <time class="block text-xs font-bold text-brand-700 mb-1" data-i18n="tl_1_date">2026年4月 〜 現在（2028年3月卒業見込）</time>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900" data-i18n="tl_1_title">日本工学院専門学校 ITカレッジ 情報処理科</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="tl_1_desc">
+                                プログラミング（Python / Web開発）、データベース設計・SQL操作、ネットワーク基礎を体系的に学習中。基本情報技術者試験の合格に向けて計画的に取り組んでいます。
+                            </p>
+                        </li>
+
+                        <!-- Item 2 -->
+                        <li class="ml-6">
+                            <span class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-slate-300 rounded-full ring-4 ring-white"></span>
+                            <time class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="tl_2_date">2024年10月 〜 2026年3月</time>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900" data-i18n="tl_2_title">関西言語学院 日本語学校 卒業</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="tl_2_desc">
+                                日本のビジネス文化と日本語を習得し、2025年7月に日本語能力試験（JLPT）2級に合格。同時期から飲食店のアルバイトを約2年間継続し、チームワークを培いました。
+                            </p>
+                        </li>
+
+                        <!-- Item 3 -->
+                        <li class="ml-6">
+                            <span class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-slate-300 rounded-full ring-4 ring-white"></span>
+                            <time class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="tl_3_date">2019年12月 〜 2020年3月</time>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900" data-i18n="tl_3_title">ダゴン大学 コンピューターサイエンス学部</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="tl_3_desc">
+                                コンピューターサイエンスの基礎を学ぶも、コロナ禍および母国の内戦情勢により中退。日本でIT技術を学び直すことを決意し来日。
+                            </p>
+                        </li>
+
+                        <!-- Item 4 -->
+                        <li class="ml-6">
+                            <span class="absolute -left-[9px] flex items-center justify-center w-4 h-4 bg-slate-300 rounded-full ring-4 ring-white"></span>
+                            <time class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="tl_4_date">2016年6月 〜 2019年3月</time>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900" data-i18n="tl_4_title">BEHS(4) KYIMYINDINE 高等学校 卒業</h4>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TECHNICAL SKILLS & CERTIFICATIONS (技術スタック・保有資格) -->
+        <section id="skills" class="py-16 sm:py-24 bg-white border-y border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-700 mb-2">SKILLS & CERTIFICATIONS</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="skills_heading">技術スタック・保有資格</h2>
+                    <p class="text-sm text-slate-500 mt-2" data-i18n="skills_sub">※現在の習得状況・学習フェーズを誠実に記載しています。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Languages & Web -->
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
+                        <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4" data-i18n="skill_cat_1">プログラミング・Web開発</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800">Python</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800" data-i18n="lvl_practice">授業・課題で実装経験</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800">SQL</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800" data-i18n="lvl_practice">授業・課題で実装経験</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800">HTML5 / CSS3</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800" data-i18n="lvl_practice">授業・課題で実装経験</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800">JavaScript / Node.js</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700" data-i18n="lvl_learning">自主制作・学習中</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2: Database & Infrastructure -->
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
+                        <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4" data-i18n="skill_cat_2">DB・ネットワーク・開発ツール</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800" data-i18n="skill_db">RDBMS / テーブル設計</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800" data-i18n="lvl_practice">授業・課題で実装経験</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800" data-i18n="skill_net">ネットワーク基礎</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800" data-i18n="lvl_coursework">専門科目で履修中</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800">Git / GitHub</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700" data-i18n="lvl_learning">自主制作・学習中</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-800">Vercel / Cloud Deploy</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700" data-i18n="lvl_learning">自主制作・学習中</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3: Certifications & Languages -->
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
+                        <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4" data-i18n="skill_cat_3">保有資格・語学スキル</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-semibold text-slate-800" data-i18n="cert_n2">日本語能力試験 2級（N2）</span>
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" data-i18n="status_passed">合格 (2025.07)</span>
+                                </div>
+                            </li>
+                            <li class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-semibold text-slate-800" data-i18n="cert_n1">日本語能力試験 1級（N1）</span>
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200" data-i18n="status_scheduled">受験予定 (2026.12)</span>
+                                </div>
+                            </li>
+                            <li class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-semibold text-slate-800" data-i18n="cert_fe">基本情報技術者試験（FE）</span>
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800" data-i18n="status_studying">合格に向け学習中</span>
+                                </div>
+                            </li>
+                            <li class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80 text-xs text-slate-600 leading-relaxed" data-i18n="lang_list">
+                                <strong>対応言語：</strong> ビルマ語（母語）・日本語（N2/ビジネス学習中）・英語
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FEATURED PROJECTS SHOWCASE (開発実績 / ポートフォリオ) -->
+        <section id="projects" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-700 mb-2">PORTFOLIO & CASE STUDIES</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="proj_heading">開発実績・学習アウトプット</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2" data-i18n="proj_notice">
+                        ※授業演習および自主開発の構成サンプルです（各カードの「詳細・工夫した点」から設計意図をご覧いただけます）。
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="inline-flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200/80 self-start">
+                    <button type="button" onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all" data-i18n="filter_all">
+            すべて
+          </button>
+                    <button type="button" onclick="filterProjects('system')" data-filter="system" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all" data-i18n="filter_system">
+            DB・業務システム
+          </button>
+                    <button type="button" onclick="filterProjects('webapp')" data-filter="webapp" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all" data-i18n="filter_web">
+            Webアプリ
+          </button>
+                </div>
+            </div>
+
+            <!-- Project Cards Grid (Rendered by JS for clean bilingual switching & modal support) -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Populated via JavaScript -->
+            </div>
+        </section>
+
+        <!-- 6. CORE STRENGTHS (エンジニアとしての3つの強み) -->
+        <section id="strengths" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-700 mb-2">CORE STRENGTHS</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="str_heading">エンジニアとしての3つの強み</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Strength 1 -->
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md mb-4">01 / SELF-DRIVEN</span>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3" data-i18n="str_1_title">粘り強い自走力と問題解決力</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="str_1_desc">
+                                PythonやSQLの演習でエラーが発生した際、すぐに答えを求めるのではなく「なぜ起きたか」の仮説を立てて自ら調査・検証し、その上で先生に質問して確実に理解を深める習慣を徹底しています。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Strength 2 -->
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md mb-4">02 / TEAMWORK</span>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3" data-i18n="str_2_title">日本の現場で培った協調性</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="str_2_desc">
+                                日本の飲食店で約2年間アルバイトを継続し、ピーク時の忙しい時間帯でも周囲の状況を冷静に見てスタッフ同士で声を掛け合い、互いにフォローしながら円滑に業務を進めるチームワークを身に付けました。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Strength 3 -->
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md mb-4">03 / CLIENT FOCUS</span>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3" data-i18n="str_3_title">業務理解と顧客視点への意欲</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="str_3_desc">
+                                単にコードを書くだけでなく、「使う人の業務がどう楽になるか」を常に意識しています。将来はお客様のニーズを正確に汲み取り、長く信頼されるWeb・業務システムを提案できるエンジニアを目指します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT & RECRUITER SECTION (お問い合わせ・採用担当者様へ) -->
+        <section id="contact" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Left Info -->
+                    <div class="lg:col-span-7">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-100 bg-white/10 px-3 py-1 rounded-full mb-4" data-i18n="contact_badge">
+              FOR RECRUITERS / お問い合わせ
+            </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold leading-snug mb-4" data-i18n="contact_heading">
+                            最後までご覧いただき、<br class="hidden sm:inline" />誠にありがとうございます。
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6" data-i18n="contact_desc">
+                            カジュアル面談や選考のご案内、履歴書・成績証明書などの応募書類のご請求は、下記メールアドレスまでお気軽にご連絡ください。通常24時間以内にご返信いたします。
+                        </p>
+
+                        <!-- Email Copy Cards -->
+                        <div class="space-y-3 max-w-lg">
+                            <!-- Personal Email -->
+                            <div class="flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                                <div class="min-w-0">
+                                    <span class="block text-[11px] text-slate-400" data-i18n="email_personal">個人連絡先（推奨）</span>
+                                    <span class="block text-sm sm:text-base font-mono font-medium text-white truncate">hhein6223@gmail.com</span>
+                                </div>
+                                <button type="button" onclick="copyText('hhein6223@gmail.com', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-colors" data-i18n="btn_copy">
+                  コピー
+                </button>
+                            </div>
+
+                            <!-- School Email -->
+                            <div class="flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                                <div class="min-w-0">
+                                    <span class="block text-[11px] text-slate-400" data-i18n="email_school">日本工学院専門学校 学内メール</span>
+                                    <span class="block text-sm sm:text-base font-mono font-medium text-white truncate">k026c2056@g.neec.ac.jp</span>
+                                </div>
+                                <button type="button" onclick="copyText('k026c2056@g.neec.ac.jp', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" data-i18n="btn_copy">
+                  コピー
+                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Quick Action Card -->
+                    <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7">
+                        <h3 class="text-base sm:text-lg font-bold mb-2" data-i18n="quick_title">メール作成・各種リンク</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-5" data-i18n="quick_sub">
+                            メーラーを直接起動するか、GitHub等のリンクをご確認いただけます。
+                        </p>
+
+                        <div class="space-y-3">
+                            <a href="mailto:hhein6223@gmail.com?subject=%E3%80%90%E6%8E%A1%E7%94%A8%E9%80%A3%E7%B5%A1%E3%80%91KYAW%20KYAW%20HEIN%E6%A7%98%E3%81%B8%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-900 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                                <span data-i18n="btn_mailto">メールソフトで連絡する</span>
+                            </a>
+
+                            <a href="https://github.com/KyawKyawHein/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                                <span data-i18n="btn_github">GitHub プロフィール</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 KYAW KYAW HEIN (チョチョヘイン). All Rights Reserved.</p>
+            <p data-i18n="footer_school">日本工学院専門学校 ITカレッジ 情報処理科（2028年3月卒業見込）</p>
+        </div>
+    </footer>
+
+    <!-- PROJECT CASE STUDY MODAL (詳細・工夫した点モーダル) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm modal-backdrop" onclick="closeProjectModal(event)">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl modal-panel" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
+                <div>
+                    <span id="modalBadge" class="inline-block text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md mb-2"></span>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900"></h3>
+                </div>
+                <button type="button" onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+            </div>
+
+            <div class="space-y-5 text-sm leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full"></span>
+                        <span data-i18n="modal_lbl_problem">背景・解決したい課題</span>
+                    </h4>
+                    <p id="modalProblem" class="text-slate-600 pl-3"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full"></span>
+                        <span data-i18n="modal_lbl_solution">工夫した設計・実装ポイント</span>
+                    </h4>
+                    <p id="modalSolution" class="text-slate-600 pl-3"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                        <span class="w-1.5 h-4 bg-brand-600 rounded-full"></span>
+                        <span data-i18n="modal_lbl_learn">この開発から得た学び</span>
+                    </h4>
+                    <p id="modalLearn" class="text-slate-600 pl-3"></p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100">
+                    <span class="block text-xs font-bold text-slate-500 mb-2" data-i18n="modal_lbl_stack">使用技術・ツール</span>
+                    <div id="modalTags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors" data-i18n="modal_close">
+          閉じる
+        </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
