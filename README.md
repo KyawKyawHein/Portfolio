@@ -1,6 +1,6 @@
 # KYAW KYAW HEIN (チョチョヘイン) — IT Portfolio
 
-🌐 **Live Demo:** https://kyawkyawhein.vercel.app/
+🌐 **Live Demo:** (https://kyawkyawheinportfolio.vercel.app)
 
 日本工学院専門学校 ITカレッジ 情報処理科に在籍し、**Web・業務システムエンジニア**を目指して学習・開発を行っているポートフォリオサイトです。  
 採用担当者様にご覧いただきやすいよう、日本語・英語の切り替え機能および制作物の設計意図（課題・工夫した点・学び）をまとめています。
@@ -40,5 +40,5 @@
 
 ## 📫 お問い合わせ / Contact
 
-- **Portfolio:** https://kyawkyawhein.vercel.app/
+- **Portfolio:** (https://kyawkyawheinportfolio.vercel.app)/
 - **Email:** hhein6223@gmail.com
